@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        url "https://packages.confluent.io/maven/"
+    }
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+dependencies {
+    implementation 'org.apache.kafka:kafka-clients:2.8.0'
+    implementation 'org.springframework.kafka:spring-kafka:2.8.0'
+
+    implementation 'org.apache.kafka:kafka-streams:2.8.0'
+    compileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.12'
+
+//    implementation 'org.mongodb.kafka:mongo-kafka-connect:1.9.1'
+    testImplementation 'org.slf4j:slf4j-log4j12:2.0.7'
+    implementation group: 'com.fasterxml.jackson.dataformat', name: 'jackson-dataformat-avro', version: '2.10.5'
+// old value   implementation group: 'io.confluent', name: 'kafka-avro-serializer', version: '5.3.0'
+    implementation group: 'io.confluent', name: 'kafka-avro-serializer', version: '5.5.1'
+
+    // Here this avro is used to send data in avro format for avro serializer
+
+
+
+// https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl
+    testImplementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.15.0'
+
+}
+
+test {
+    useJUnitPlatform()
+}

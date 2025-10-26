@@ -1,0 +1,27 @@
+{
+  "namespace": "com.learnavro.pojo",
+  "name": "CoffeeOrderNew",
+  "type": "record",
+  "fields": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "nickName",
+      "type": "string",
+      "default": "",
+      "doc": "Optional field represents the nickname of user"
+    },
+    {
+      "name": "store",
+      "type": "Store"
+    }
+
+
+  ]
+}

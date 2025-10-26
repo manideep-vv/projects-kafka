@@ -1,0 +1,103 @@
+{
+  "namespace": "com.learnavro.pojo",
+  "name": "CoffeeOrder",
+  "type": "record",
+  "fields": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "name",
+      "type": "string"
+    },
+    {
+      "name": "nickName",
+      "type": "string",
+      "default": "",
+      "doc": "Optional field represents the nickname of user"
+    },
+    {
+      "name": "store",
+      "type":
+      {
+      "name": "Store",
+      "namespace": "com.learnavro.pojo",
+      "type": "record",
+      "fields": [
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "address",
+          "type": {
+            "name": "Address",
+            "namespace": "com.learnavro.pojo",
+            "type": "record",
+            "fields": [
+              {
+                "name":"addressLine1",
+                "type": "string"
+              },
+              {
+                "name": "city",
+                "type": "string"
+              },
+              {
+                "name": "state_province",
+                "type": "string"
+              },
+              {
+                "name": "country",
+                "type": "string"
+              },
+              {
+                "name": "zip",
+                "type": "string",
+                "default": "12345"
+              }
+
+            ]
+          }
+        }
+
+      ]
+    }
+    },
+    {
+      "name": "orderLineItems",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "orderLineItem",
+          "fields": [
+            {
+              "name":"name",
+              "type": "string"
+            },
+            {
+              "name":"size",
+              "type": {
+                "type": "enum",
+                "name": "Size",
+                "symbols": ["SMALL", "MEDIUM", "LARGE"]
+              }
+            },
+            {
+              "name":"quantity",
+              "type": "int"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "status",
+      "type": "string"
+    }
+
+
+  ]
+}
